@@ -1,0 +1,31 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+      - ./results:/app/results
+      - ./models:/app/models
+    environment:
+      - DATA_DIR=/app/data
+      - CHROMA_DIR=/app/data/chroma
+    profiles: ["app"]
+
+  # Local S3/SQS substitute for the AWS free-tier deployment topology
+  # (docs/architecture.md section 5). Start with: docker compose --profile app --profile aws-locals up
+  localstack:
+    image: localstack/localstack:3
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3,sqs,dynamodb
+    profiles: ["aws-locals"]
+
+  rag-index:
+    build: .
+    command: ["python", "-m", "legal_qlora.rag_baseline.retriever", "--build", "--contract-dir", "/app/data/cuad/test"]
+    volumes:
+      - ./data:/app/data
+    profiles: ["rag"]

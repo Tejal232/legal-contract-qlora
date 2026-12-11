@@ -1,0 +1,31 @@
+# Environments and secrets
+.env
+.venv/
+venv/
+
+# Data and model artifacts (reproducible via make data / make splits; HF Hub)
+data/
+models/
+*.gguf
+*.safetensors
+wandb/
+
+# Outputs worth keeping are explicitly re-added under results/
+results/*.tmp
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# OS/IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

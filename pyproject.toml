@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "legal-contract-qlora"
+version = "0.1.0"
+description = "QLoRA fine-tuned legal contract clause extraction and risk flagging with base/RAG three-way comparison and forgetting audit"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Tejal" }]
+# Core deps stay CPU-light so CI never installs torch (heavy deps are extras).
+dependencies = [
+  "fastapi>=0.111",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.7",
+  "python-dotenv>=1.0",
+  "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+train = [
+  "torch>=2.4",
+  "transformers>=4.44",
+  "peft>=0.12",
+  "trl>=0.11",
+  "bitsandbytes>=0.43",
+  "datasets>=2.20",
+  "accelerate>=0.33",
+]
+rag = [
+  "chromadb>=0.5",
+  "sentence-transformers>=3.0",
+  "numpy>=1.26",
+]
+eval = [
+  "lm-eval>=0.4.4",
+  "numpy>=1.26",
+]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.5",
+  "mypy>=1.10",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+mypy_path = "src"
+ignore_missing_imports = true
+check_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
